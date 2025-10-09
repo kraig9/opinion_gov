@@ -1,0 +1,86 @@
+<div class="max-w-4xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-4">
+      <%= case @user.role
+          when 'politician'
+            "#{@user.name}'s Political Dashboard"
+          when 'admin'
+            "Admin Dashboard - #{@user.name}"
+          else
+            "Welcome, #{@user.name}"
+          end %>
+    </h1>
+    
+    <div class="bg-blue-50 p-4 rounded-lg mb-6">
+      <h2 class="text-lg font-semibold text-blue-900 mb-2">Your Profile</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div><strong>Role:</strong> <%= @user.role.humanize %></div>
+        <div><strong>State:</strong> <%= @user.state %></div>
+        <div><strong>County:</strong> <%= @user.county %></div>
+        <div><strong>City:</strong> <%= @user.city %></div>
+        <div><strong>Voting District:</strong> <%= @user.voting_district %></div>
+        <div><strong>Email:</strong> <%= @user.email %></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Role-specific content -->
+  <% if @user.constituent? %>
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Polls from Politicians in Your District</h2>
+  <% elsif @user.politician? %>
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Posted Polls & Updates</h2>
+      <div class="mb-4">
+        <a href="/posts/new" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Create New Post</a>
+      </div>
+  <% elsif @user.admin? %>
+    <div class="mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">System Overview</h2>
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-green-100 p-4 rounded-lg text-center">
+          <h3 class="font-bold">Total Users</h3>
+          <p class="text-2xl"><%= User.count %></p>
+        </div>
+        <div class="bg-blue-100 p-4 rounded-lg text-center">
+          <h3 class="font-bold">Total Posts</h3>
+          <p class="text-2xl"><%= Post.count %></p>
+        </div>
+        <div class="bg-purple-100 p-4 rounded-lg text-center">
+          <h3 class="font-bold">Politicians</h3>
+          <p class="text-2xl"><%= User.where(role: 'politician').count %></p>
+        </div>
+      </div>
+  <% end %>
+    
+    <% if @politician_posts.any? %>
+      <div class="space-y-6">
+        <% @politician_posts.each do |post| %>
+          <div class="bg-white shadow-lg rounded-lg p-6 border border-gray-200">
+            <h3 class="text-xl font-bold text-gray-900 mb-3"><%= post.title %></h3>
+            <p class="text-gray-700 mb-4 leading-relaxed"><%= post.body %></p>
+            
+            <% if post.post_type == "poll" %>
+              <div class="flex space-x-4 mt-4">
+                <button class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                  👍 Agree
+                </button>
+                <button class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                  👎 Disagree
+                </button>
+              </div>
+            <% end %>
+            
+            <div class="mt-4 text-sm text-gray-500">
+              Posted by: <%= post.user.name %> (<%= post.user.role.humanize %>)
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+        <p class="text-yellow-800">No posts from politicians in your district yet.</p>
+      </div>
+    <% end %>
+  </div>
+</div>
