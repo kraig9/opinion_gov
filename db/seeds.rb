@@ -64,13 +64,75 @@ constituents.each do |constituent_data|
   end
 end
 
-# Create Sample Posts from Politicians
+# Create Sample Posts from Politicians with Government Levels
 sample_posts = [
-  { title: "Infrastructure Bill Update", body: "What are your thoughts on the new infrastructure spending proposal? Should we prioritize roads or public transit?", post_type: "poll", user: User.find_by(email: "alice.johnson@congress.gov") },
-  { title: "Healthcare Town Hall", body: "Join me next week for a discussion on healthcare access in our district. Your voice matters!", post_type: "announcement", user: User.find_by(email: "bob.martinez@senate.gov") },
-  { title: "Climate Action Poll", body: "How important is climate change action to you? Should we focus on renewable energy incentives or carbon pricing?", post_type: "poll", user: User.find_by(email: "carol.davis@city.gov") },
-  { title: "Education Funding", body: "Our schools need more resources. Do you support increasing education spending through property tax increases?", post_type: "poll", user: User.find_by(email: "david.wilson@congress.gov") },
-  { title: "Hurricane Preparedness", body: "With hurricane season approaching, we're implementing new emergency protocols. Stay informed and stay safe!", post_type: "announcement", user: User.find_by(email: "elena.rodriguez@state.gov") }
+  # National Level Posts
+  { 
+    title: "Federal Infrastructure Investment Act", 
+    body: "Congress is considering a $2 trillion infrastructure bill. Should we prioritize highways, bridges, broadband, or green energy infrastructure? Your input will help guide my vote on this critical legislation.", 
+    post_type: "poll", 
+    government_level: "national",
+    user: User.find_by(email: "alice.johnson@congress.gov") 
+  },
+  { 
+    title: "National Healthcare Reform", 
+    body: "The Senate is debating comprehensive healthcare reform. Key issues include prescription drug pricing, Medicare expansion, and telehealth access. What are your top healthcare priorities?", 
+    post_type: "poll", 
+    government_level: "national",
+    user: User.find_by(email: "bob.martinez@senate.gov") 
+  },
+  
+  # State Level Posts
+  { 
+    title: "Florida Climate Resilience Plan", 
+    body: "As your Governor, I'm proposing a $5 billion climate adaptation plan including sea-level rise protection, hurricane-resistant infrastructure, and renewable energy transition. Do you support this initiative?", 
+    post_type: "poll", 
+    government_level: "state",
+    state: "Florida",
+    user: User.find_by(email: "elena.rodriguez@state.gov") 
+  },
+  
+  # County Level Posts
+  { 
+    title: "Los Angeles County Transit Expansion", 
+    body: "We're planning new Metro lines to reduce traffic congestion. Proposed routes include connections to LAX, expanded coverage in underserved communities, and integration with bike-share programs. Which areas should we prioritize?", 
+    post_type: "poll", 
+    government_level: "county",
+    state: "California",
+    county: "Los Angeles County",
+    user: User.find_by(email: "carol.davis@city.gov") 
+  },
+  
+  # Local Level Posts
+  { 
+    title: "Brooklyn District 7 School Funding", 
+    body: "Our local schools need additional resources for STEM programs, arts education, and after-school activities. The proposed budget increase would require a small property tax adjustment. Do you support investing in our children's future?", 
+    post_type: "poll", 
+    government_level: "local",
+    state: "New York",
+    county: "Kings County",
+    city: "Brooklyn",
+    user: User.find_by(email: "david.wilson@congress.gov") 
+  },
+  
+  # Additional posts for variety
+  { 
+    title: "Federal Student Loan Forgiveness Program", 
+    body: "Should the federal government expand student loan forgiveness programs? Options include income-based forgiveness, public service loan forgiveness expansion, or universal forgiveness up to $50K.", 
+    post_type: "poll", 
+    government_level: "national",
+    user: User.find_by(email: "alice.johnson@congress.gov") 
+  },
+  { 
+    title: "Houston Flood Prevention Initiative", 
+    body: "After recent flooding, we're proposing a comprehensive flood prevention system including improved drainage, green infrastructure, and early warning systems. This $800M project would be funded through bonds.", 
+    post_type: "poll", 
+    government_level: "local",
+    state: "Texas",
+    county: "Harris County",
+    city: "Houston",
+    user: User.find_by(email: "david.wilson@congress.gov") 
+  }
 ]
 
 sample_posts.each do |post_data|

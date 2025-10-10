@@ -6,6 +6,19 @@ class PostsController < ApplicationController
   end
 
   def index
+    @posts = Post.includes(:user)
+    
+    # Filter by location if provided
+    if params[:state].present? || params[:county].present? || params[:city].present?
+      @posts = @posts.by_location(
+        state: params[:state].presence,
+        county: params[:county].presence,
+        city: params[:city].presence
+      )
+    end
+    
+    # Group posts by government level
+    @posts_by_level = @posts.group_by(&:government_level)
   end
 
   def show
