@@ -8,11 +8,20 @@ class Post < ApplicationRecord
     local: 3
   }
   
-  scope :by_location, ->(state: nil, county: nil, city: nil) {
-    scope = all
-    scope = scope.where(state: state) if state.present?
-    scope = scope.where(county: county) if county.present?
-    scope = scope.where(city: city) if city.present?
-    scope
-  }
+  scope :by_location, ->(state: nil, county: nil, city: nil) do
+    rel = self
+    if state.present?
+      s = state.to_s.strip.downcase
+      rel = rel.where("LOWER(state) LIKE ?", "%#{s}%")
+    end
+    if county.present?
+      c = county.to_s.strip.downcase
+      rel = rel.where("LOWER(county) LIKE ?", "%#{c}%")
+    end
+    if city.present?
+      ci = city.to_s.strip.downcase
+      rel = rel.where("LOWER(city) LIKE ?", "%#{ci}%")
+    end
+    rel
+  end
 end

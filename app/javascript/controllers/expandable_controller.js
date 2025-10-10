@@ -5,12 +5,15 @@ export default class extends Controller {
   static values = { expanded: Boolean }
 
   connect() {
-    this.toggle()
+    this.apply()
   }
 
   toggle() {
     this.expandedValue = !this.expandedValue
-    
+    this.apply()
+  }
+
+  apply() {
     if (this.expandedValue) {
       this.contentTarget.style.display = "block"
       this.iconTarget.style.transform = "rotate(180deg)"
