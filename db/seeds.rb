@@ -35,7 +35,8 @@ politicians.each do |politician_data|
   end
 end
 
-# Create Constituents
+
+# Create Constituents (expanded)
 constituents = [
   # Brooklyn District 7
   { name: "John Smith", email: "john.smith@email.com", role: "constituent", state: "NY", county: "Kings", city: "Brooklyn", voting_district: "7" },
@@ -43,19 +44,22 @@ constituents = [
   { name: "Carlos Rivera", email: "carlos.rivera@email.com", role: "constituent", state: "NY", county: "Kings", city: "Brooklyn", voting_district: "7" },
   { name: "Lisa Chen", email: "lisa.chen@email.com", role: "constituent", state: "NY", county: "Kings", city: "Brooklyn", voting_district: "7" },
   { name: "Ahmed Hassan", email: "ahmed.hassan@email.com", role: "constituent", state: "NY", county: "Kings", city: "Brooklyn", voting_district: "7" },
-  
   # LA District 34
   { name: "Jennifer Lopez", email: "jennifer.lopez@email.com", role: "constituent", state: "CA", county: "Los Angeles", city: "Los Angeles", voting_district: "34" },
   { name: "Michael Brown", email: "michael.brown@email.com", role: "constituent", state: "CA", county: "Los Angeles", city: "Los Angeles", voting_district: "34" },
   { name: "Sofia Garcia", email: "sofia.garcia@email.com", role: "constituent", state: "CA", county: "Los Angeles", city: "Los Angeles", voting_district: "34" },
-  
   # Houston District 18
   { name: "Robert Taylor", email: "robert.taylor@email.com", role: "constituent", state: "TX", county: "Harris", city: "Houston", voting_district: "18" },
   { name: "Angela White", email: "angela.white@email.com", role: "constituent", state: "TX", county: "Harris", city: "Houston", voting_district: "18" },
-  
   # Miami District 27
   { name: "Pedro Sanchez", email: "pedro.sanchez@email.com", role: "constituent", state: "FL", county: "Miami-Dade", city: "Miami", voting_district: "27" },
-  { name: "Isabella Martinez", email: "isabella.martinez@email.com", role: "constituent", state: "FL", county: "Miami-Dade", city: "Miami", voting_district: "27" }
+  { name: "Isabella Martinez", email: "isabella.martinez@email.com", role: "constituent", state: "FL", county: "Miami-Dade", city: "Miami", voting_district: "27" },
+  # Chicago District 4
+  { name: "Emily Nguyen", email: "emily.nguyen@email.com", role: "constituent", state: "IL", county: "Cook", city: "Chicago", voting_district: "4" },
+  { name: "Mohammed Ali", email: "mohammed.ali@email.com", role: "constituent", state: "IL", county: "Cook", city: "Chicago", voting_district: "4" },
+  # Seattle District 9
+  { name: "Olivia Kim", email: "olivia.kim@email.com", role: "constituent", state: "WA", county: "King", city: "Seattle", voting_district: "9" },
+  { name: "Ethan Lee", email: "ethan.lee@email.com", role: "constituent", state: "WA", county: "King", city: "Seattle", voting_district: "9" }
 ]
 
 constituents.each do |constituent_data|
@@ -64,7 +68,8 @@ constituents.each do |constituent_data|
   end
 end
 
-# Create Sample Posts from Politicians with Government Levels
+
+# Create Sample Posts from Politicians with Government Levels (expanded)
 sample_posts = [
   # National Level Posts
   { 
@@ -81,7 +86,13 @@ sample_posts = [
     government_level: "national",
     user: User.find_by(email: "bob.martinez@senate.gov") 
   },
-  
+  { 
+    title: "Federal Clean Energy Mandate", 
+    body: "Should the federal government require all utilities to generate 50% of electricity from renewable sources by 2030? What incentives or exceptions should be considered?", 
+    post_type: "poll", 
+    government_level: "national",
+    user: User.find_by(email: "alice.johnson@congress.gov") 
+  },
   # State Level Posts
   { 
     title: "Florida Climate Resilience Plan", 
@@ -91,7 +102,14 @@ sample_posts = [
     state: "Florida",
     user: User.find_by(email: "elena.rodriguez@state.gov") 
   },
-  
+  { 
+    title: "Illinois Gun Safety Legislation", 
+    body: "The state legislature is considering new gun safety laws, including universal background checks and red flag provisions. What is your position on these proposals?", 
+    post_type: "poll", 
+    government_level: "state",
+    state: "Illinois",
+    user: User.find_by(email: "elena.rodriguez@state.gov") 
+  },
   # County Level Posts
   { 
     title: "Los Angeles County Transit Expansion", 
@@ -102,7 +120,15 @@ sample_posts = [
     county: "Los Angeles County",
     user: User.find_by(email: "carol.davis@city.gov") 
   },
-  
+  { 
+    title: "Cook County Affordable Housing Initiative", 
+    body: "Cook County is launching a new affordable housing program targeting low-income families. What features or locations should be prioritized?", 
+    post_type: "poll", 
+    government_level: "county",
+    state: "Illinois",
+    county: "Cook County",
+    user: User.find_by(email: "carol.davis@city.gov") 
+  },
   # Local Level Posts
   { 
     title: "Brooklyn District 7 School Funding", 
@@ -114,7 +140,16 @@ sample_posts = [
     city: "Brooklyn",
     user: User.find_by(email: "david.wilson@congress.gov") 
   },
-  
+  { 
+    title: "Seattle District 9 Parks Revitalization", 
+    body: "Seattle is planning to revitalize several public parks with new playgrounds, walking trails, and community gardens. Which parks should be prioritized?", 
+    post_type: "poll", 
+    government_level: "local",
+    state: "Washington",
+    county: "King County",
+    city: "Seattle",
+    user: User.find_by(email: "david.wilson@congress.gov") 
+  },
   # Additional posts for variety
   { 
     title: "Federal Student Loan Forgiveness Program", 

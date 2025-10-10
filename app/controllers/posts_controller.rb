@@ -22,5 +22,9 @@ class PostsController < ApplicationController
   end
 
   def show
+    @post = Post.find_by(id: params[:id])
+    unless @post
+      redirect_to posts_path, alert: "Post not found."
+    end
   end
 end
