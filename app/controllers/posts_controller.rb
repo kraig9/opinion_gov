@@ -1,4 +1,5 @@
 class PostsController < ApplicationController
+  allow_unauthenticated_access only: %i[index show]
   def new
   end
 

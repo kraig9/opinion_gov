@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
-  resource :session
+  resource :session, only: [:new, :create, :destroy]
+  resources :registrations, only: [:new, :create]
   resources :passwords, param: :token
   resources :posts, only: [:new, :create, :index, :show]
   resources :users, only: [:show]
@@ -16,4 +17,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "home#index"
+
+  # Friendly auth paths
+  get "/login", to: "sessions#new", as: :login
+  delete "/logout", to: "sessions#destroy", as: :logout
+  get "/signup", to: "registrations#new", as: :signup
 end

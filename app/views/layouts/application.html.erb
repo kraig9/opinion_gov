@@ -24,7 +24,31 @@
 
   
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur border-b border-gray-200 z-10">
+      <div class="container mx-auto px-5 py-3 flex items-center justify-between">
+        <%= link_to "Opinion Gov", root_path, class: "font-semibold text-indigo-700" %>
+        <nav class="text-sm text-gray-600 flex items-center gap-4">
+          <% if Current.user %>
+            <span>Signed in as <%= Current.user.email %></span>
+            <%= button_to "Log out", logout_path, method: :delete, class: "rounded px-3 py-1 bg-gray-100 hover:bg-gray-200" %>
+          <% else %>
+            <%= link_to "Log in", login_path, class: "rounded px-3 py-1 hover:bg-gray-100" %>
+            <%= link_to "Sign up", signup_path, class: "rounded px-3 py-1 bg-indigo-600 text-white hover:bg-indigo-500" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container mx-auto mt-24 px-5">
+      <% if flash[:notice] %>
+        <div class="mb-4 rounded-lg bg-green-50 text-green-700 px-4 py-3"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div class="mb-4 rounded-lg bg-red-50 text-red-700 px-4 py-3"><%= flash[:alert] %></div>
+      <% end %>
+    </div>
+
+    <main class="container mx-auto px-5 flex">
       <%= yield %>
     </main>
   </body>
