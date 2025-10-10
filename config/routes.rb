@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :session
+  resources :passwords, param: :token
   resources :posts, only: [:new, :create, :index, :show]
   resources :users, only: [:show]
   get "home/index"

@@ -4,9 +4,9 @@
 
 puts "🌱 Seeding Opinion Gov database..."
 
-# Clear existing data (optional - remove if you want to keep existing data)
-User.destroy_all
+# Clear existing data (order matters when FKs exist)
 Post.destroy_all
+User.destroy_all
 
 # Create Admins
 admins = [
@@ -16,7 +16,7 @@ admins = [
 
 admins.each do |admin_data|
   User.find_or_create_by!(email: admin_data[:email]) do |user|
-    user.assign_attributes(admin_data)
+    user.assign_attributes(admin_data.merge(password: "password", password_confirmation: "password"))
   end
 end
 
@@ -31,7 +31,7 @@ politicians = [
 
 politicians.each do |politician_data|
   User.find_or_create_by!(email: politician_data[:email]) do |user|
-    user.assign_attributes(politician_data)
+    user.assign_attributes(politician_data.merge(password: "password", password_confirmation: "password"))
   end
 end
 
@@ -64,7 +64,7 @@ constituents = [
 
 constituents.each do |constituent_data|
   User.find_or_create_by!(email: constituent_data[:email]) do |user|
-    user.assign_attributes(constituent_data)
+    user.assign_attributes(constituent_data.merge(password: "password", password_confirmation: "password"))
   end
 end
 
