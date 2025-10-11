@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
-  resource :session, only: [:new, :create, :destroy]
-  resources :registrations, only: [:new, :create]
+  resource :session, only: [ :new, :create, :destroy ]
+  resources :registrations, only: [ :new, :create ]
   resources :passwords, param: :token
-  resources :posts, only: [:new, :create, :index, :show]
-  resources :users, only: [:show]
+  resources :posts, only: [ :new, :create, :index, :show ]
+  resources :users, only: [ :show ]
   resources :politicians, only: [] do
     member do
       get :portal, to: "politicians/portal#show"
