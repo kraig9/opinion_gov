@@ -4,6 +4,11 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resources :posts, only: [:new, :create, :index, :show]
   resources :users, only: [:show]
+  resources :politicians, only: [] do
+    member do
+      get :portal, to: "politicians/portal#show"
+    end
+  end
   get "home/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

@@ -32,9 +32,6 @@
     <div class="mb-8">
       <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Posted Polls & Updates</h2>
       <% if Current.user && Current.user.id == @user.id && @user.politician? %>
-        <div class="mb-4">
-          <a href="/posts/new" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Create New Post</a>
-        </div>
       <% end %>
   <% elsif @user.admin? %>
     <div class="mb-8">

@@ -30,6 +30,13 @@
         <nav class="text-sm text-gray-600 flex items-center gap-4">
           <% if Current.user %>
             <span>Signed in as <%= Current.user.email %></span>
+            <% if Current.user.admin? %>
+              <%= link_to "Admin Dashboard", user_path(Current.user), class: "rounded px-3 py-1 bg-green-100 hover:bg-green-200" %>
+            <% elsif Current.user.politician? %>
+              <%= link_to "Politician Portal", portal_politician_path(Current.user), class: "rounded px-3 py-1 bg-blue-100 hover:bg-blue-200" %>
+            <% elsif Current.user.constituent? %>
+              <%= link_to "My Profile", user_path(Current.user), class: "rounded px-3 py-1 bg-indigo-100 hover:bg-indigo-200" %>
+            <% end %>
             <%= button_to "Log out", logout_path, method: :delete, class: "rounded px-3 py-1 bg-gray-100 hover:bg-gray-200" %>
           <% else %>
             <%= link_to "Log in", login_path, class: "rounded px-3 py-1 hover:bg-gray-100" %>
