@@ -1,4 +1,43 @@
-<div>
-  <h1 class="font-bold text-4xl">Posts#new</h1>
-  <p>Find me in app/views/posts/new.html.erb</p>
+
+<div class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-xl shadow border border-gray-200">
+  <h1 class="text-3xl font-bold text-indigo-700 mb-6">Create New Post</h1>
+  <% if Current.user&.politician? %>
+    <%= form_with model: @post, url: posts_path, local: true do |form| %>
+      <div class="mb-4">
+        <%= form.label :title, "Title", class: "block font-semibold mb-1" %>
+        <%= form.text_field :title, class: "w-full px-3 py-2 border rounded" %>
+      </div>
+      <div class="mb-4">
+        <%= form.label :body, "Description", class: "block font-semibold mb-1" %>
+        <%= form.text_area :body, rows: 6, class: "w-full px-3 py-2 border rounded" %>
+      </div>
+      <div class="mb-4 grid grid-cols-2 gap-4">
+        <div>
+          <%= form.label :state, "State", class: "block font-semibold mb-1" %>
+          <%= form.text_field :state, value: Current.user.state, class: "w-full px-3 py-2 border rounded", readonly: true %>
+        </div>
+        <div>
+          <%= form.label :county, "County", class: "block font-semibold mb-1" %>
+          <%= form.text_field :county, value: Current.user.county, class: "w-full px-3 py-2 border rounded", readonly: true %>
+        </div>
+        <div>
+          <%= form.label :city, "City", class: "block font-semibold mb-1" %>
+          <%= form.text_field :city, value: Current.user.city, class: "w-full px-3 py-2 border rounded", readonly: true %>
+        </div>
+        <div>
+          <%= form.label :voting_district, "Voting District", class: "block font-semibold mb-1" %>
+          <%= form.text_field :voting_district, value: Current.user.voting_district, class: "w-full px-3 py-2 border rounded", readonly: true %>
+        </div>
+      </div>
+      <div class="mb-6">
+        <%= form.label :government_level, "Government Level", class: "block font-semibold mb-1" %>
+        <%= form.select :government_level, Post.government_levels.keys.map { |l| [l.humanize, l] }, {}, class: "w-full px-3 py-2 border rounded" %>
+      </div>
+      <%= form.submit "Create Post", class: "bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 font-semibold" %>
+    <% end %>
+  <% else %>
+    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
+      <p class="text-yellow-800">Only politicians can create posts.</p>
+    </div>
+  <% end %>
 </div>

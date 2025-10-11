@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_10_060423) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_11_052000) do
   create_table "posts", force: :cascade do |t|
     t.string "title"
     t.text "body"
@@ -22,6 +22,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_10_060423) do
     t.string "state"
     t.string "county"
     t.string "city"
+    t.string "voting_district"
   end
 
   create_table "sessions", force: :cascade do |t|
